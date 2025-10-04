@@ -41,14 +41,13 @@ switch ($method) {
 
         break;
 
-   case 'PUT':
-    $data = json_decode(file_get_contents("php://input"), true);
+    case 'PUT':
+        $data = json_decode(file_get_contents("php://input"), true);
 
-    $id     = (int) $data['id'];
-    $judul  = $koneksi->real_escape_string($data['judul']);
-    $konten = $koneksi->real_escape_string($data['konten']);
+        $judul  = $koneksi->real_escape_string($data['judul']);
+        $konten = $koneksi->real_escape_string($data['konten']);
 
-    $sql = "UPDATE berita_db SET judul='$judul', konten='$konten' WHERE id=$id";
+        $sql = "INSERT INTO berita_db (judul, konten) VALUES ('$judul', '$konten')";
 
          if ($koneksi->query($sql)) {
             echo json_encode([
@@ -65,7 +64,7 @@ switch ($method) {
 
         break;
 
-    case "DELETE":
+    case "DELETE";
          if (isset($_GET['id'])){
             $id = (int) $_GET['id'];
         
@@ -74,7 +73,7 @@ switch ($method) {
          
          if ($koneksi->query($sql)) {
             echo json_encode([
-                "success" => true,
+                "succes" => true,
                 "message" => "Berita berhasil dihapus"
             ]);
         } else {
@@ -94,9 +93,9 @@ switch ($method) {
 
     default:
         echo json_encode([
-          "succces" => false,
+          "succcess" => false,
          "message" => "Metode tidak didukung"
     ]);
     break;
 }
-?> 
+?>
